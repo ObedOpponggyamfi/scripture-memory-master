@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Scripture Memory Master</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header id="top"><div id="title">Scripture Memory Master</div></header>
+  <main id="view"></main>
+  <nav id="tabs"></nav>
+  <div id="ov" class="ov"></div>
+  <div id="sheet" class="sheet"></div>
+  <div id="confirm" class="confirm"></div>
+  <div id="toast"></div>
+  <div id="splash"><div class="sp-in"><div class="sp-mark"></div><div class="sp-t">Scripture Memory Master</div></div></div>
+</div>
+<script src="plans.js"></script>
+<script src="core.js"></script>
+<script src="ex.js"></script>
+<script src="ui.js"></script>
+<script>
+(function () {
+  function boot() {
+    var tr = 'KJV';
+    try { var raw = localStorage.getItem('smm.v1'); if (raw) tr = (JSON.parse(raw).settings || {}).tr || 'KJV'; } catch (e) { }
+    if (!window.TRANSLATIONS[tr]) tr = 'KJV';
+    window.loadBible(tr).then(function () { window.startApp(); }).catch(function (e) {
+      document.getElementById('splash').innerHTML = '<div class="sp-in"><div class="sp-t">Could not load the Bible text.</div><div class="sp-s">' + e.message + '</div></div>';
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
